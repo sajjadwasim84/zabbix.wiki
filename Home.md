@@ -127,6 +127,8 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 **Step8:**
 `http://server_ip_or_name/zabbix`
 
+`Default Username = Admin Pass= zabbix `
+
 ### Additional step if url does not work open inforce
 **Step9:**
 
@@ -145,7 +147,16 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 **Step14:**
 **Step15:**
 
+## Reference 
+**i have took reference from the following website **
 
+`https://www.howtoforge.com/tutorial/how-to-install-and-configure-zabbix-on-centos-7/`
+
+
+`https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-zabbix-to-securely-monitor-remote-servers-on-centos-7`
+
+
+`https://www.zabbix.com/download?zabbix=5.0&os_distribution=centos&os_version=7&db=mysql&ws=apache`
 
 
 
