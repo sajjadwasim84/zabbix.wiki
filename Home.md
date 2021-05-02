@@ -8,9 +8,14 @@
 
 ### Make HTTP port 80 in the LISTEN state.
 
-Step3:netstat -plntu    
-      firewall-cmd --add-service={http,https} --permanent
-      firewall-cmd --reload
+**Step3:** netstat -plntu   
+ 
+           firewall-cmd --add-service={http,https} --permanent
+
+           firewall-cmd --reload
+
+**Step4:**
+
 
  
 
