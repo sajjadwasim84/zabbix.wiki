@@ -65,10 +65,65 @@
 
 `mysql_secure_installation`
 
-we need to create a new database for our Zabbix installation. We will create a new database and user named 'zabbix' with password '1234'
+### Go to official website of zabbix 
+`https://www.zabbix.com/download?zabbix=5.0&os_distribution=centos&os_version=7&db=mysql&ws=apache`
 
-
+### Install and configure Zabbix server for your platform
 **Step7:**
+
+`rpm -Uvh https://repo.zabbix.com/zabbix/5.0/rhel/7/x86_64/zabbix-release-5.0-1.el7.noarch.rpm`
+
+`yum clean all`
+
+`yum install zabbix-server-mysql zabbix-agent`
+
+`yum install centos-release-scl`
+
+Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
+
+`[zabbix-frontend]`
+`...`
+`enabled=1`
+`...`
+
+### Install Zabbix frontend packages
+
+`yum install zabbix-web-mysql-scl zabbix-apache-conf-scl`
+
+### we need to create a new database for our Zabbix installation. We will create a new database and user named 'zabbix' with password '1234'
+
+`mysql -uroot -p`
+
+`**password = 1234**`
+
+`mysql> create database zabbix character set utf8 collate utf8_bin;`
+
+`mysql> create user zabbix@localhost identified by '1234';`
+
+`mysql> grant all privileges on zabbix.* to zabbix@localhost;`
+
+`mysql> quit;`
+
+
+### On Zabbix server host import initial schema and data. You will be prompted to enter your newly created password.
+
+`zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix`
+
+### Edit file /etc/zabbix/zabbix_server.conf
+
+`DBPassword=1234`
+
+## Edit file /etc/opt/rh/rh-php72/php-fpm.d/zabbix.conf, uncomment and set the right timezone for you.
+
+`vim /etc/opt/rh/rh-php72/php-fpm.d/zabbix.conf`
+
+`php_value[date.timezone] = America/Los_Angeles`
+
+`systemctl restart zabbix-server zabbix-agent httpd rh-php72-php-fpm`
+
+`systemctl enable zabbix-server zabbix-agent httpd rh-php72-php-fpm`
+
+
 **Step8:**
 **Step9:**
 **Step10:**
