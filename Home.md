@@ -123,10 +123,22 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 
 `systemctl enable zabbix-server zabbix-agent httpd rh-php72-php-fpm`
 
-
+### Configure Zabbix frontend
 **Step8:**
+`http://server_ip_or_name/zabbix`
+
+### Additional step if url does not work open inforce
 **Step9:**
+
+`vim /etc/sysconfig/selinux`
+
+`SELINUX=disable`
+
+### Just to Next Next after putting your DB password and follow the following guide
 **Step10:**
+
+`https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-zabbix-to-securely-monitor-remote-servers-on-centos-7`
+
 **Step11:**
 **Step12:**
 **Step13:**
