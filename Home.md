@@ -129,12 +129,15 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 
 `Default Username = Admin Pass= zabbix `
 
-### Additional step if url does not work open inforce
+### On the dashboard you will see the error message Zabbix server is not working
 **Step9:**
 
 `vim /etc/sysconfig/selinux`
 
 `SELINUX=disable`
+
+`restart the server init 6`
+
 
 ### Just to Next Next after putting your DB password and follow the following guide
 **Step10:**
