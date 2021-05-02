@@ -148,7 +148,7 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 **Step15:**
 
 ## Reference 
-**i have took reference from the following website **
+**i took reference from the following website **
 
 `https://www.howtoforge.com/tutorial/how-to-install-and-configure-zabbix-on-centos-7/`
 
