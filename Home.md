@@ -162,6 +162,8 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 `https://www.zabbix.com/download?zabbix=5.0&os_distribution=centos&os_version=7&db=mysql&ws=apache`
 
 
+### Server Time Zone Sync
 
+`timedatectl set-timezone America/Los_Angeles`
  
 
