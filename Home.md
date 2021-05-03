@@ -165,5 +165,13 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 ### Server Time Zone Sync
 
 `timedatectl set-timezone America/Los_Angeles`
+
+### Trouble Shoot
+
+`service zabbix-server status`
+
+`service zabbix-agent status`
+
+
  
 
