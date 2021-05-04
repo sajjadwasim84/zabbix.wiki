@@ -144,11 +144,46 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 
 `https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-zabbix-to-securely-monitor-remote-servers-on-centos-7`
 
-**Step11:**
-**Step12:**
+
+
 **Step13:**
 **Step14:**
 **Step15:**
+
+# Install Zabbix Agent on Ubuntu 18.04
+**Step11:**
+`wget https://repo.zabbix.com/zabbix/5.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_5.0-1+focal_all.deb`
+
+`sudo dpkg -i zabbix-release_5.0-1+focal_all.deb`
+
+`sudo apt update`
+
+`sudo apt install zabbix-agent`
+
+**vim /etc/zabbix/zabbix_agentd.conf**
+
+`Server=[zabbix server ip]`
+
+`ServerActive=[zabbix server ip]`
+
+`Hostname=[Hostname of client system ]`
+
+sudo systemctl restart zabbix-agent
+
+sudo systemctl enable zabbix-agent 
+
+sudo systemctl stop zabbix-agent 
+
+sudo systemctl status zabbix-agent
+
+**Step12:**
+# On Server Side
+
+Please follow the following link 
+`https://linoxide.com/install-zabbix-agent-on-ubuntu-20-04/`
+
+
+
 
 ## Reference 
 **i took reference from the following website **
@@ -172,6 +207,7 @@ Edit file /etc/yum.repos.d/zabbix.repo and enable zabbix-frontend repository.
 
 `service zabbix-agent status`
 
+`zabbix_server --version`
 
  
 
